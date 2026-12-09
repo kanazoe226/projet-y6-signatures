@@ -1,0 +1,11 @@
+data/*
+!data/README.md
+!data/perso/
+datasets/
+runs/
+__pycache__/
+.ipynb_checkpoints/
+*.zip
+*.onnx
+.env
+yolo11*.pt
