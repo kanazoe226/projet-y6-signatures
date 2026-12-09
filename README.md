@@ -54,7 +54,7 @@ projet-y6-signatures/
 
 1. Ouvrir `notebooks/projet_y6_signatures.ipynb` dans Colab (Fichier > Importer le notebook > GitHub).
 2. Exécution > Modifier le type d'exécution > GPU.
-3. Remplir la cellule de configuration, puis Exécution > Tout exécuter (environ 30 min sur T4).
+3. Remplir la cellule de configuration, puis Exécution > Tout exécuter (environ 45 à 75 min sur T4).
 
 **En local (Python 3.9 à 3.12)**
 
@@ -65,7 +65,7 @@ pip install -r requirements.txt
 jupyter notebook notebooks/projet_y6_signatures.ipynb   # mettre USE_DRIVE = False et REPO_GIT = ""
 ```
 
-Le jeu Signature Detection se télécharge automatiquement (`signature.yaml`, environ 11 Mo) ; nos documents
+Le jeu Signature Detection se télécharge automatiquement (`signature.yaml`, environ 28 Mo) ; nos documents
 sont déjà dans `data/perso/`.
 
 ## Lancer l'application en local

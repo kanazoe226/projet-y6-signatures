@@ -4,14 +4,15 @@
 
 https://docs.ultralytics.com/datasets/detect/signature/ – licence AGPL-3.0.
 
-- environ 178 images de documents (143 entraînement, 35 validation), déjà au format YOLO ;
+- 581 images de documents (475 entraînement, 106 validation) dans la version de l'archive de fin 2026
+  (143 et 35 auparavant), déjà au format YOLO ;
 - 1 classe : `0 signature`.
 
 Les images ne sont pas dans le dépôt : elles se téléchargent automatiquement au premier lancement du notebook.
 
 ```python
 from ultralytics.data.utils import check_det_dataset
-data = check_det_dataset("signature.yaml")   # ~11 Mo, placé dans le dossier datasets/ d'Ultralytics
+data = check_det_dataset("signature.yaml")   # ~28 Mo, placé dans le dossier datasets/ d'Ultralytics
 ```
 
 ## 2. Documents ajoutés par l'équipe (`perso/`)

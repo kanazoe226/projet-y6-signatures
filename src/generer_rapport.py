@@ -310,7 +310,10 @@ class Rapport:
         self.h("2. Données", 1)
         self.h("2.1 Source et licence", 2)
         self.p("Le jeu Signature Detection est distribué par Ultralytics (fichier signature.yaml, téléchargement "
-               "automatique d'environ 11 Mo ; documentation : https://docs.ultralytics.com/datasets/detect/signature/). "
+               "automatique d'environ 28 Mo ; documentation : https://docs.ultralytics.com/datasets/detect/signature/). "
+               "Ultralytics a enrichi l'archive en 2026 (475 images d'entraînement et 106 de validation, contre "
+               "143 et 35 auparavant) et changé l'organisation de ses dossiers : notre notebook retrouve les "
+               "dossiers réels quelle que soit la version. "
                "Il est publié sous licence AGPL-3.0. Il contient des images de documents variés (lettres, "
                "formulaires, contrats, photographies de pages), déjà annotées au format YOLO avec une seule classe, "
                "signature.")

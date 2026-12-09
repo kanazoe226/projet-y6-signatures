@@ -19,7 +19,7 @@ git remote add origin https://github.com/kanazoe226/projet-y6-signatures.git
 git push -u origin main
 ```
 
-## 2. Colab (30 à 45 min, en tâche de fond)
+## 2. Colab (45 à 75 min, en tâche de fond)
 https://colab.research.google.com > Fichier > Importer le notebook > GitHub > votre dépôt >
 `notebooks/projet_y6_signatures.ipynb`. Exécution > Modifier le type d'exécution > GPU (T4).
 La cellule 0 est déjà remplie (noms, lien GitHub, lien Hugging Face) : lancer directement Exécution > Tout exécuter.
