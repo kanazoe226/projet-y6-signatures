@@ -44,9 +44,11 @@ tourne dans le navigateur, sur un Space **Static**, qui reste gratuit.
    README.md, ligne 7) avant l'étape 5.
 
 ## 4. Déploiement (15 min)
-Dans le Space : onglet **Files** > « + Contribute » > « Upload files ». Envoyer, en une ou deux fois :
+Dans le Space : onglet **Files** > « + Contribute » > « Upload files ». Glisser tout le contenu du dossier
+`Projet-1-ReconnaissanceForme/space_a_envoyer/` (préparé et testé : index.html, detecteur.js, README.md,
+best.onnx, config.json, exemples/). Il regroupe :
 - depuis le dossier `web/` du projet : `index.html`, `detecteur.js` et `README.md` (remplacer ceux du Space) ;
-- depuis `app/` de `resultats_y6.zip` : `best.onnx`, `config.json` et le dossier `exemples`.
+- depuis `app/` : `best.onnx`, `config.json` et le dossier `exemples`.
 
 **Ne pas envoyer** `app.py`, `best.pt`, `requirements.txt`, `packages.txt` ni le `README.md` de `app/`
 (celui-là demande Gradio, qui est payant). Le fichier `style.css` créé par Hugging Face peut rester ou être supprimé.

@@ -758,11 +758,7 @@ class Rapport:
         if app_py.exists():
             self.h("C. Application Gradio (app/app.py)", 2)
             self.code(app_py.read_text(encoding="utf-8"))
-        det_js = self.racine / "web" / "detecteur.js"
-        if det_js.exists():
-            self.h("D. Version web : prétraitement et post-traitement (web/detecteur.js)", 2)
-            self.code(det_js.read_text(encoding="utf-8"))
-        self.h("E. Tableau des seuils (validation d'origine)", 2)
+        self.h("D. Tableau des seuils (validation d'origine)", 2)
         self.tableau(["Seuil", "VP", "FP", "FN", "Rappel", "Précision", "F1"],
                      [[f(l["seuil"], 2), int(l["TP"]), int(l["FP"]), int(l["FN"]), f(l["rappel"]),
                        f(l["precision"]), f(l["f1"])] for l in seuil["table"]],

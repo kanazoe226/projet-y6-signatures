@@ -1,0 +1,736 @@
+{
+ "config": {
+  "nom1": "KANAZOE Moubarak",
+  "nom2": "IMA Igor Adam",
+  "formation": "Master 2 – Intelligence artificielle",
+  "enseignants": "A. Somda, A. Séré, A. Belem",
+  "github_url": "https://github.com/kanazoe226/projet-y6-signatures",
+  "app_url": "https://huggingface.co/spaces/kanazoe226/detection-signatures",
+  "repartition": [
+   "KANAZOE Moubarak : exploration des données, génération et contrôle des 20 documents de test, entraînements, analyse des erreurs.",
+   "IMA Igor Adam : traitement des PDF, application Gradio et déploiement, rédaction du rapport."
+  ],
+  "outil_annotation": "annotation automatique (script), vérifiée visuellement",
+  "documents_synthetiques": true,
+  "temps_reponse_hf": null,
+  "date_rapport": "09/12/2026",
+  "seed": 42,
+  "epoques": [
+   25,
+   50,
+   100,
+   150
+  ],
+  "imgsz": 640,
+  "batch": 16,
+  "materiel": "GPU Tesla T4 (Google Colab)",
+  "versions": {
+   "Python": "3.13.18",
+   "PyTorch": "2.14.1+cu130",
+   "Ultralytics": "8.3.116"
+  }
+ },
+ "donnees": {
+  "n_images": {
+   "perso": 20,
+   "train": 475,
+   "val": 106
+  },
+  "n_signatures": {
+   "perso": 21,
+   "train": 626,
+   "val": 142
+  },
+  "images_sans_signature": {
+   "perso": 6,
+   "train": 24,
+   "val": 6
+  },
+  "sig_par_image_moy": {
+   "perso": 1.05,
+   "train": 1.32,
+   "val": 1.34
+  },
+  "sig_par_image_max": 6,
+  "nb_tailles_distinctes": 291,
+  "largeur_mediane": 640,
+  "hauteur_mediane": 514,
+  "part_portrait": 0.388,
+  "aire_mediane": 0.0191,
+  "aire_min_max": [
+   0.00143,
+   0.9854
+  ],
+  "allongement_median": 3.04,
+  "part_moitie_basse": 0.89,
+  "part_petites": 0.218
+ },
+ "experiences": [
+  {
+   "id": "E_025ep",
+   "nom": "YOLO11n – 25 époques",
+   "epochs": 25,
+   "temps_min": 5.1,
+   "val": {
+    "P": 0.8695228878989332,
+    "R": 0.7816901408450704,
+    "map50": 0.857102164690508,
+    "map5095": 0.6433684716290378,
+    "vitesse_ms": {
+     "preprocess": 3.68,
+     "inference": 6.11,
+     "loss": 0.0,
+     "postprocess": 3.73
+    },
+    "confusion": [
+     [
+      115,
+      41
+     ],
+     [
+      27,
+      0
+     ]
+    ]
+   },
+   "val_complete": {
+    "P": 0.8462899042409687,
+    "R": 0.7914110429447853,
+    "map50": 0.8642609288598271,
+    "map5095": 0.6469597490681336,
+    "vitesse_ms": {
+     "preprocess": 0.2,
+     "inference": 3.88,
+     "loss": 0.0,
+     "postprocess": 2.12
+    },
+    "confusion": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "E_050ep",
+   "nom": "YOLO11n – 50 époques",
+   "epochs": 50,
+   "temps_min": 9.5,
+   "val": {
+    "P": 0.8267465539345851,
+    "R": 0.7887323943661971,
+    "map50": 0.8550975918295433,
+    "map5095": 0.679503718713636,
+    "vitesse_ms": {
+     "preprocess": 3.41,
+     "inference": 4.27,
+     "loss": 0.0,
+     "postprocess": 2.88
+    },
+    "confusion": [
+     [
+      123,
+      46
+     ],
+     [
+      19,
+      0
+     ]
+    ]
+   },
+   "val_complete": {
+    "P": 0.8141833785234386,
+    "R": 0.7526848211121565,
+    "map50": 0.8358922178475272,
+    "map5095": 0.6577599021319771,
+    "vitesse_ms": {
+     "preprocess": 0.24,
+     "inference": 3.7,
+     "loss": 0.0,
+     "postprocess": 2.4
+    },
+    "confusion": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "E_100ep",
+   "nom": "YOLO11n – 100 époques",
+   "epochs": 100,
+   "temps_min": 19.0,
+   "val": {
+    "P": 0.8833059195990869,
+    "R": 0.8098591549295775,
+    "map50": 0.8960792020790929,
+    "map5095": 0.7180212460665846,
+    "vitesse_ms": {
+     "preprocess": 3.29,
+     "inference": 4.09,
+     "loss": 0.0,
+     "postprocess": 2.75
+    },
+    "confusion": [
+     [
+      125,
+      40
+     ],
+     [
+      17,
+      0
+     ]
+    ]
+   },
+   "val_complete": {
+    "P": 0.8835275830953752,
+    "R": 0.803680981595092,
+    "map50": 0.8932323663391026,
+    "map5095": 0.7003373705364948,
+    "vitesse_ms": {
+     "preprocess": 0.27,
+     "inference": 4.37,
+     "loss": 0.0,
+     "postprocess": 2.86
+    },
+    "confusion": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "E_150ep",
+   "nom": "YOLO11n – 150 époques",
+   "epochs": 150,
+   "temps_min": 28.8,
+   "val": {
+    "P": 0.8307076736669049,
+    "R": 0.863908774168221,
+    "map50": 0.8875054679420109,
+    "map5095": 0.7276948631439587,
+    "vitesse_ms": {
+     "preprocess": 2.48,
+     "inference": 4.44,
+     "loss": 0.0,
+     "postprocess": 2.33
+    },
+    "confusion": [
+     [
+      129,
+      46
+     ],
+     [
+      13,
+      0
+     ]
+    ]
+   },
+   "val_complete": {
+    "P": 0.8052845275339433,
+    "R": 0.8711656441717791,
+    "map50": 0.8839879905394079,
+    "map5095": 0.7064738507076599,
+    "vitesse_ms": {
+     "preprocess": 0.38,
+     "inference": 4.2,
+     "loss": 0.0,
+     "postprocess": 3.08
+    },
+    "confusion": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  }
+ ],
+ "meilleur": "E_100ep",
+ "evaluation": {
+  "val_origine": {
+   "P": 0.8833058656320971,
+   "R": 0.8098591549295775,
+   "map50": 0.8960792020790929,
+   "map5095": 0.7180212460665846,
+   "vitesse_ms": {
+    "preprocess": 4.09,
+    "inference": 208.73,
+    "loss": 0.0,
+    "postprocess": 1.0
+   },
+   "confusion": [
+    [
+     125,
+     40
+    ],
+    [
+     17,
+     0
+    ]
+   ]
+  },
+  "perso": {
+   "P": 0.8434699587991918,
+   "R": 0.8095238095238095,
+   "map50": 0.9177222222222222,
+   "map5095": 0.6192464766443527,
+   "vitesse_ms": {
+    "preprocess": 2.5,
+    "inference": 178.28,
+    "loss": 0.0,
+    "postprocess": 1.13
+   },
+   "confusion": [
+    [
+     17,
+     5
+    ],
+    [
+     4,
+     0
+    ]
+   ]
+  },
+  "val_complete": {
+   "P": 0.8835275356200101,
+   "R": 0.803680981595092,
+   "map50": 0.8932323663391026,
+   "map5095": 0.7003373705364948,
+   "vitesse_ms": {
+    "preprocess": 6.49,
+    "inference": 261.57,
+    "loss": 0.0,
+    "postprocess": 1.12
+   },
+   "confusion": [
+    [
+     144,
+     46
+    ],
+    [
+     19,
+     0
+    ]
+   ]
+  }
+ },
+ "jeu_officiel": "val_complete",
+ "seuil": {
+  "valeur": 0.55,
+  "au_seuil": {
+   "val_origine": {
+    "seuil": 0.55,
+    "TP": 117.0,
+    "FP": 16.0,
+    "FN": 25.0,
+    "precision": 0.8796992481203008,
+    "rappel": 0.823943661971831,
+    "f1": 0.850909090909091,
+    "pages_signees": 100.0,
+    "pages_signees_reconnues": 91.0,
+    "pages_non_signees": 6.0,
+    "pages_non_signees_reconnues": 6.0
+   },
+   "perso": {
+    "seuil": 0.55,
+    "TP": 16.0,
+    "FP": 2.0,
+    "FN": 5.0,
+    "precision": 0.8888888888888888,
+    "rappel": 0.7619047619047619,
+    "f1": 0.8205128205128205,
+    "pages_signees": 14.0,
+    "pages_signees_reconnues": 12.0,
+    "pages_non_signees": 6.0,
+    "pages_non_signees_reconnues": 6.0
+   },
+   "val_complete": {
+    "seuil": 0.55,
+    "TP": 133.0,
+    "FP": 18.0,
+    "FN": 30.0,
+    "precision": 0.8807947019867549,
+    "rappel": 0.8159509202453987,
+    "f1": 0.8471337579617834,
+    "pages_signees": 114.0,
+    "pages_signees_reconnues": 103.0,
+    "pages_non_signees": 12.0,
+    "pages_non_signees_reconnues": 12.0
+   }
+  },
+  "table": [
+   {
+    "seuil": 0.05,
+    "TP": 130,
+    "FP": 98,
+    "FN": 12,
+    "precision": 0.5702,
+    "rappel": 0.9155,
+    "f1": 0.7027,
+    "pages_signees": 100,
+    "pages_signees_reconnues": 96,
+    "pages_non_signees": 6,
+    "pages_non_signees_reconnues": 5
+   },
+   {
+    "seuil": 0.1,
+    "TP": 129,
+    "FP": 72,
+    "FN": 13,
+    "precision": 0.6418,
+    "rappel": 0.9085,
+    "f1": 0.7522,
+    "pages_signees": 100,
+    "pages_signees_reconnues": 95,
+    "pages_non_signees": 6,
+    "pages_non_signees_reconnues": 5
+   },
+   {
+    "seuil": 0.15,
+    "TP": 127,
+    "FP": 58,
+    "FN": 15,
+    "precision": 0.6865,
+    "rappel": 0.8944,
+    "f1": 0.7768,
+    "pages_signees": 100,
+    "pages_signees_reconnues": 94,
+    "pages_non_signees": 6,
+    "pages_non_signees_reconnues": 6
+   },
+   {
+    "seuil": 0.2,
+    "TP": 125,
+    "FP": 49,
+    "FN": 17,
+    "precision": 0.7184,
+    "rappel": 0.8803,
+    "f1": 0.7911,
+    "pages_signees": 100,
+    "pages_signees_reconnues": 94,
+    "pages_non_signees": 6,
+    "pages_non_signees_reconnues": 6
+   },
+   {
+    "seuil": 0.25,
+    "TP": 121,
+    "FP": 39,
+    "FN": 21,
+    "precision": 0.7562,
+    "rappel": 0.8521,
+    "f1": 0.8013,
+    "pages_signees": 100,
+    "pages_signees_reconnues": 93,
+    "pages_non_signees": 6,
+    "pages_non_signees_reconnues": 6
+   },
+   {
+    "seuil": 0.3,
+    "TP": 119,
+    "FP": 30,
+    "FN": 23,
+    "precision": 0.7987,
+    "rappel": 0.838,
+    "f1": 0.8179,
+    "pages_signees": 100,
+    "pages_signees_reconnues": 92,
+    "pages_non_signees": 6,
+    "pages_non_signees_reconnues": 6
+   },
+   {
+    "seuil": 0.35,
+    "TP": 118,
+    "FP": 28,
+    "FN": 24,
+    "precision": 0.8082,
+    "rappel": 0.831,
+    "f1": 0.8194,
+    "pages_signees": 100,
+    "pages_signees_reconnues": 91,
+    "pages_non_signees": 6,
+    "pages_non_signees_reconnues": 6
+   },
+   {
+    "seuil": 0.4,
+    "TP": 118,
+    "FP": 25,
+    "FN": 24,
+    "precision": 0.8252,
+    "rappel": 0.831,
+    "f1": 0.8281,
+    "pages_signees": 100,
+    "pages_signees_reconnues": 91,
+    "pages_non_signees": 6,
+    "pages_non_signees_reconnues": 6
+   },
+   {
+    "seuil": 0.45,
+    "TP": 117,
+    "FP": 23,
+    "FN": 25,
+    "precision": 0.8357,
+    "rappel": 0.8239,
+    "f1": 0.8298,
+    "pages_signees": 100,
+    "pages_signees_reconnues": 91,
+    "pages_non_signees": 6,
+    "pages_non_signees_reconnues": 6
+   },
+   {
+    "seuil": 0.5,
+    "TP": 117,
+    "FP": 20,
+    "FN": 25,
+    "precision": 0.854,
+    "rappel": 0.8239,
+    "f1": 0.8387,
+    "pages_signees": 100,
+    "pages_signees_reconnues": 91,
+    "pages_non_signees": 6,
+    "pages_non_signees_reconnues": 6
+   },
+   {
+    "seuil": 0.55,
+    "TP": 117,
+    "FP": 16,
+    "FN": 25,
+    "precision": 0.8797,
+    "rappel": 0.8239,
+    "f1": 0.8509,
+    "pages_signees": 100,
+    "pages_signees_reconnues": 91,
+    "pages_non_signees": 6,
+    "pages_non_signees_reconnues": 6
+   },
+   {
+    "seuil": 0.6,
+    "TP": 112,
+    "FP": 14,
+    "FN": 30,
+    "precision": 0.8889,
+    "rappel": 0.7887,
+    "f1": 0.8358,
+    "pages_signees": 100,
+    "pages_signees_reconnues": 90,
+    "pages_non_signees": 6,
+    "pages_non_signees_reconnues": 6
+   },
+   {
+    "seuil": 0.65,
+    "TP": 110,
+    "FP": 11,
+    "FN": 32,
+    "precision": 0.9091,
+    "rappel": 0.7746,
+    "f1": 0.8365,
+    "pages_signees": 100,
+    "pages_signees_reconnues": 88,
+    "pages_non_signees": 6,
+    "pages_non_signees_reconnues": 6
+   },
+   {
+    "seuil": 0.7,
+    "TP": 108,
+    "FP": 9,
+    "FN": 34,
+    "precision": 0.9231,
+    "rappel": 0.7606,
+    "f1": 0.834,
+    "pages_signees": 100,
+    "pages_signees_reconnues": 87,
+    "pages_non_signees": 6,
+    "pages_non_signees_reconnues": 6
+   },
+   {
+    "seuil": 0.75,
+    "TP": 101,
+    "FP": 8,
+    "FN": 41,
+    "precision": 0.9266,
+    "rappel": 0.7113,
+    "f1": 0.8048,
+    "pages_signees": 100,
+    "pages_signees_reconnues": 82,
+    "pages_non_signees": 6,
+    "pages_non_signees_reconnues": 6
+   },
+   {
+    "seuil": 0.8,
+    "TP": 90,
+    "FP": 5,
+    "FN": 52,
+    "precision": 0.9474,
+    "rappel": 0.6338,
+    "f1": 0.7595,
+    "pages_signees": 100,
+    "pages_signees_reconnues": 74,
+    "pages_non_signees": 6,
+    "pages_non_signees_reconnues": 6
+   },
+   {
+    "seuil": 0.85,
+    "TP": 83,
+    "FP": 2,
+    "FN": 59,
+    "precision": 0.9765,
+    "rappel": 0.5845,
+    "f1": 0.7313,
+    "pages_signees": 100,
+    "pages_signees_reconnues": 68,
+    "pages_non_signees": 6,
+    "pages_non_signees_reconnues": 6
+   },
+   {
+    "seuil": 0.9,
+    "TP": 40,
+    "FP": 0,
+    "FN": 102,
+    "precision": 1.0,
+    "rappel": 0.2817,
+    "f1": 0.4396,
+    "pages_signees": 100,
+    "pages_signees_reconnues": 36,
+    "pages_non_signees": 6,
+    "pages_non_signees_reconnues": 6
+   },
+   {
+    "seuil": 0.95,
+    "TP": 8,
+    "FP": 0,
+    "FN": 134,
+    "precision": 1.0,
+    "rappel": 0.0563,
+    "f1": 0.1067,
+    "pages_signees": 100,
+    "pages_signees_reconnues": 8,
+    "pages_non_signees": 6,
+    "pages_non_signees_reconnues": 6
+   }
+  ]
+ },
+ "erreurs": {
+  "jeu": "val_complete",
+  "n_fn": 30,
+  "n_fp": 18,
+  "n_tp": 133,
+  "fp_par_type": {
+   "localisation (IoU entre 0,1 et 0,5)": 10,
+   "hors signature": 8
+  },
+  "aire_mediane_fn": 0.012083748544999991,
+  "aire_mediane_tp": 0.015539423604999993,
+  "iou_median_tp": 0.9234450150714008,
+  "images_fn": [
+   "c_00e4c29c95.jpg",
+   "c_0534092ddd.jpg",
+   "c_169923712f.jpg",
+   "c_1fcc25d0ae.jpg",
+   "c_240ce6e856.jpg",
+   "c_4db5e32f03.jpg",
+   "c_4dbe9c5fbf.jpg",
+   "c_50df9307d2.jpg",
+   "c_702c8cfe4b.jpg",
+   "c_7ef71693d6.jpg",
+   "c_87be7a3b98.jpg",
+   "c_915739a7ce.jpg",
+   "c_9de3901128.jpg",
+   "c_a742082bb6.jpg",
+   "c_a94feeaa4f.jpg",
+   "c_c48ae0762a.jpg",
+   "c_ca79290d2b.jpg",
+   "c_cf2cf13b6d.jpg",
+   "c_d767c40cbf.jpg",
+   "c_e5d6993707.jpg",
+   "gv_invoice_042.jpg",
+   "gv_permission_010.jpg",
+   "perso_06.jpg",
+   "perso_08.jpg",
+   "perso_09.jpg",
+   "perso_11.jpg"
+  ],
+  "images_fp": [
+   "c_00e4c29c95.jpg",
+   "c_0706c99813.jpg",
+   "c_0f52ba85a6.jpg",
+   "c_169923712f.jpg",
+   "c_1fcc25d0ae.jpg",
+   "c_5657529834.jpg",
+   "c_578b3be110.jpg",
+   "c_601e28d673.jpg",
+   "c_702c8cfe4b.jpg",
+   "c_8dc2a12369.jpg",
+   "c_961bea8c34.jpg",
+   "c_b9153f3ffb.jpg",
+   "gv_customs_039.jpg",
+   "gv_permission_010.jpg",
+   "perso_03.jpg",
+   "perso_04.jpg"
+  ],
+  "perso_non_signes": 6,
+  "perso_non_signes_fausse_alerte": 0
+ },
+ "pdf": {
+  "pages": [
+   {
+    "page": 1,
+    "signee": true,
+    "n_signatures": 2,
+    "confiances": [
+     0.71,
+     0.69
+    ]
+   },
+   {
+    "page": 2,
+    "signee": true,
+    "n_signatures": 1,
+    "confiances": [
+     0.92
+    ]
+   },
+   {
+    "page": 3,
+    "signee": false,
+    "n_signatures": 0,
+    "confiances": []
+   },
+   {
+    "page": 4,
+    "signee": true,
+    "n_signatures": 2,
+    "confiances": [
+     0.9,
+     0.77
+    ]
+   }
+  ],
+  "temps_s": 0.7,
+  "n_recadrees": 149
+ },
+ "vitesse_cpu": {
+  "PyTorch – modèle retenu": 108.8,
+  "ONNX – modèle retenu": 96.5
+ }
+}

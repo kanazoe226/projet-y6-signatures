@@ -13,7 +13,14 @@ dans le navigateur (depuis l'été 2026, les Spaces Gradio sont réservés aux c
 ## Résultats
 
 <!-- RESULTATS -->
-Le tableau est rempli automatiquement par le notebook (section 11).
+| Expérience | P | R | mAP50 (val. d'origine) | mAP50-95 | mAP50 (val. complétée) |
+|---|---|---|---|---|---|
+| YOLO11n – 25 époques | 0.870 | 0.782 | 0.857 | 0.643 | 0.864 |
+| YOLO11n – 50 époques | 0.827 | 0.789 | 0.855 | 0.680 | 0.836 |
+| YOLO11n – 100 époques | 0.883 | 0.810 | 0.896 | 0.718 | 0.893 |
+| YOLO11n – 150 époques | 0.831 | 0.864 | 0.888 | 0.728 | 0.884 |
+
+Modèle retenu : **YOLO11n – 100 époques** – mAP50 sur la validation complétée : **0.893** (objectif ≥ 0,80), seuil de confiance : **0.55**.
 <!-- /RESULTATS -->
 
 ![Application](rapport/figures/capture_app.png)
