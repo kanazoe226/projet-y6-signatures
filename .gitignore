@@ -9,3 +9,4 @@ __pycache__/
 *.onnx
 .env
 yolo11*.pt
+GUIDE_CE_SOIR.md
