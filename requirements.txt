@@ -1,4 +1,4 @@
-# Python 3.9 à 3.12
+# Python 3.9 à 3.12 mention de la plage de la version
 ultralytics==8.3.116
 torch>=2.1
 torchvision>=0.16
