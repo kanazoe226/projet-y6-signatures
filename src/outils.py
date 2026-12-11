@@ -256,6 +256,11 @@ def fig_exemples(images, sortie, titre, n=8, graine=42):
 def lire_results_csv(dossier_run):
     df = pd.read_csv(Path(dossier_run) / "results.csv")
     df.columns = [c.strip() for c in df.columns]
+    # Ultralytics ajoute des lignes au fichier quand on relance dans le même dossier (exist_ok=True) :
+    # on ne garde que le dernier entraînement, celui dont viennent les poids best.pt.
+    reprises = df.index[df["epoch"].diff() < 0]
+    if len(reprises):
+        df = df.loc[reprises[-1]:].reset_index(drop=True)
     return df
 
 

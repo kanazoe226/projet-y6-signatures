@@ -242,23 +242,32 @@ class Rapport:
         n_train = f(d["n_images"].get("train", 0))
 
         # ---------------- page de titre
-        for _ in range(4):
+        logo = self.fig_dir / "logo_uauben.png"
+        if logo.exists():
+            par = self.doc.add_paragraph()
+            par.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            par.add_run().add_picture(str(logo), width=Cm(9))
+        else:
             self.p()
-        self.p("Master 2 – Projet YOLO : détection d'objets", align=WD_ALIGN_PARAGRAPH.CENTER, taille=12)
-        self.p("Projet Y6", gras=True, align=WD_ALIGN_PARAGRAPH.CENTER, taille=14)
+        if c.get("lieu"):
+            self.p(c["lieu"], align=WD_ALIGN_PARAGRAPH.CENTER, taille=11)
+        self.p(c.get("formation", ""), gras=True, align=WD_ALIGN_PARAGRAPH.CENTER, taille=12)
+        if c.get("module"):
+            self.p(c["module"], align=WD_ALIGN_PARAGRAPH.CENTER, taille=11)
+        self.p()
+        self.p("Rapport de projet de fin de module – Projet Y6", align=WD_ALIGN_PARAGRAPH.CENTER, taille=12)
         t = self.p("Détection de signatures dans des documents avec YOLO11n", gras=True,
                    align=WD_ALIGN_PARAGRAPH.CENTER, taille=24)
         t.runs[0].font.color.rgb = BLEU
-        self.p("Rapport de projet", italique=True, align=WD_ALIGN_PARAGRAPH.CENTER, taille=13)
-        for _ in range(3):
+        for _ in range(2):
             self.p()
+        self.p("Réalisé par", italique=True, align=WD_ALIGN_PARAGRAPH.CENTER, taille=11)
         self.p(f"{c['nom1']} et {c['nom2']}", gras=True, align=WD_ALIGN_PARAGRAPH.CENTER, taille=13)
-        self.p(c.get("formation", ""), align=WD_ALIGN_PARAGRAPH.CENTER)
-        self.p(c.get("date_rapport", date.today().strftime("%d/%m/%Y")), align=WD_ALIGN_PARAGRAPH.CENTER)
+        self.p(f"Enseignants : {c.get('enseignants', '')}", align=WD_ALIGN_PARAGRAPH.CENTER, taille=11)
         self.p()
         self.p(f"Dépôt GitHub : {gh_url}", align=WD_ALIGN_PARAGRAPH.CENTER, taille=10)
         self.p(f"Application déployée : {app_url}", align=WD_ALIGN_PARAGRAPH.CENTER, taille=10)
-        self.p(f"Enseignants : {c.get('enseignants', '')}", align=WD_ALIGN_PARAGRAPH.CENTER, taille=10)
+        self.p(c.get("date_rapport", date.today().strftime("%d/%m/%Y")), align=WD_ALIGN_PARAGRAPH.CENTER)
         self.saut()
 
         # ---------------- résumé
@@ -394,7 +403,8 @@ class Rapport:
         self.figure("f_exemples_perso.png", "Exemples de documents ajoutés par l'équipe" + (" (synthétiques)" if c.get("documents_synthetiques") else ""))
         self.h("2.4 Prétraitements", 2)
         self.p("Les documents de l'équipe ont été redressés selon leur orientation EXIF, convertis en JPEG RGB et "
-               "renommés (perso_01 à perso_NN) ; toutes les étiquettes ont été ramenées à la classe 0. Pour le "
+               f"renommés (perso_01 à perso_{int(n_perso):02d}) ; toutes les étiquettes ont été ramenées à la "
+               "classe 0. Pour le "
                "reste, Ultralytics redimensionne chaque page à 640 pixels (plus grand côté, avec remplissage), "
                "normalise les pixels et applique les augmentations à la volée pendant l'entraînement. Pour un "
                "PDF, chaque page est d'abord convertie en image à 150 points par pouce avec PyMuPDF (section 6).")
@@ -431,7 +441,8 @@ class Rapport:
             ["Modèle de départ", "yolo11n.pt (pré-entraîné sur COCO)"],
             ["Nombre d'époques étudiés", ", ".join(str(x) for x in c["epoques"])],
             ["Taille d'image / lot", f"{c['imgsz']} pixels / {c['batch']} images"],
-            ["Optimiseur", "auto (choisi par Ultralytics selon la durée), lr0 = 0,01"],
+            ["Optimiseur", "AdamW, taux d'apprentissage 0,002, momentum 0,9 (choisis automatiquement par "
+                           "Ultralytics avec optimizer = auto, qui ignore alors lr0)"],
             ["Arrêt anticipé", "désactivé (patience = 0)"],
             ["Graine aléatoire", f"{c['seed']} (deterministic = True)"],
             ["Matériel", c.get("materiel", "")],
@@ -462,10 +473,21 @@ class Rapport:
         txt = (f"Passer de {prem['epochs']} à {e_max['epochs']} époques fait varier le mAP50 de "
                f"{'+' if gain >= 0 else ''}{f(gain)} (de {f(prem['val']['map50'])} à {f(m_max)}). ")
         if e_max["id"] != der["id"]:
-            txt += (f"Au-delà, le mAP50 n'augmente plus ({'+' if fin >= 0 else ''}{f(fin)} à {der['epochs']} "
-                    f"époques) alors que la durée d'entraînement continue de croître : sur un jeu aussi petit, le "
-                    f"modèle a appris l'essentiel et risque ensuite de **surapprendre**, ce que confirme l'écart "
-                    f"qui se creuse entre perte d'entraînement et perte de validation (figure {nf + 1}). ")
+            d95 = der["val"]["map5095"] - e_max["val"]["map5095"]
+            dt = der["temps_min"] / max(1e-9, e_max["temps_min"]) - 1
+            txt += (f"Au-delà, le mAP50 ne progresse plus ({f(der['val']['map50'])} à {der['epochs']} époques) ; "
+                    + (f"seul le mAP50-95 gagne encore {f(d95)}, " if d95 > 0 else "")
+                    + f"pour {pct(dt, 0)} de temps d'entraînement en plus. Avec "
+                    f"{d['n_images'].get('val', 0)} images de validation, des écarts de l'ordre de 0,01 ne sont "
+                    f"pas significatifs")
+            if len(exps) > 2 and exps[1]["val"]["map50"] <= prem["val"]["map50"]:
+                txt += (f" : {exps[1]['epochs']} époques ne font d'ailleurs pas mieux que {prem['epochs']} "
+                        f"({f(exps[1]['val']['map50'])} contre {f(prem['val']['map50'])})")
+            txt += (f". Sur la figure {nf + 1}, la perte de validation se stabilise en fin d'entraînement alors que "
+                    f"la perte d'entraînement continue de baisser : le modèle a appris l'essentiel de ce petit jeu. "
+                    f"La chute brutale de la perte d'entraînement dans les 10 dernières époques de chaque "
+                    f"expérience vient de l'arrêt de l'augmentation mosaic, qui rend les images d'entraînement plus "
+                    f"faciles ; ce n'est pas en soi un signe de surapprentissage. ")
         else:
             txt += (f"Le meilleur résultat est obtenu avec le plus grand nombre d'époques testé : le modèle continue "
                     f"de progresser, mais le gain entre les deux dernières valeurs reste limité, et la durée "
@@ -477,8 +499,8 @@ class Rapport:
         self.figure("f_courbes_entrainement.png", "Courbes d'apprentissage des expériences")
         self.h("4.2 Modèle retenu", 2)
         self.p(f"Nous retenons **{best['nom']}** : c'est le meilleur mAP50 sur la validation d'origine, en "
-               f"préférant, à 0,01 près, le modèle entraîné le moins longtemps (plus rapide à reproduire et moins "
-               f"exposé au surapprentissage). Ses courbes complètes sont données en figure "
+               f"préférant, à 0,01 près, le modèle entraîné le moins longtemps (plus rapide à reproduire). Ses "
+               f"courbes complètes sont données en figure "
                f"{self.prochaine_figure()}.")
         self.figure("f_results_best.png", f"Courbes d'entraînement détaillées du modèle retenu ({best['nom']})")
         self.h("4.3 Précision, rappel et mAP50 sur les trois jeux", 2)
@@ -504,7 +526,11 @@ class Rapport:
                          "d'entraînement, et certains de nos documents contiennent volontairement de l'écriture "
                          "manuscrite piégeuse. Ce **décalage de domaine** est la principale limite du modèle.")
             elif abs(dlt) <= 0.05:
-                suite = ("proche de la validation d'origine : le modèle généralise correctement à des documents "
+                n_sig_p = d["n_signatures"].get("perso", 0)
+                suite = ((f"proche de la validation d'origine : le modèle retrouve des signatures qu'il n'a jamais "
+                          f"vues, tracées autrement que celles de l'entraînement. Ce chiffre ne porte toutefois que "
+                          f"sur {n_sig_p} signatures synthétiques ; il reste indicatif.") if synth else
+                         "proche de la validation d'origine : le modèle généralise correctement à des documents "
                          "produits dans d'autres conditions.")
             else:
                 suite = ("au-dessus de la validation d'origine : "
@@ -515,18 +541,31 @@ class Rapport:
             if off == "val_complete":
                 txt += (" Remarque : la validation complétée contient la validation d'origine, qui a servi à "
                         "choisir le nombre d'époques et le seuil ; son score est donc légèrement optimiste. Le "
-                        "score sur nos seuls documents, jamais utilisés pour un réglage, est la mesure la plus "
-                        "fiable de la généralisation.")
+                        "score sur nos seuls documents, jamais utilisés pour un réglage, est la seule mesure "
+                        "indépendante, mais il porte sur peu de signatures.")
         self.p(txt)
         nf = self.prochaine_figure()
         self.p(f"La courbe précision–rappel de la {nom_off} est donnée en figure {nf}.")
         self.figure("f_pr.png", f"Courbe précision–rappel du modèle retenu ({nom_off})", largeur=13)
         self.h("4.4 Seuil de confiance et décision « page signée »", 2)
         nf = self.prochaine_figure()
-        self.p(f"L'application doit trancher : une page est déclarée **signée** si au moins une signature est "
+        txt = (f"L'application doit trancher : une page est déclarée **signée** si au moins une signature est "
                f"détectée avec une confiance supérieure ou égale au seuil. Nous avons fait varier ce seuil de "
                f"0,05 à 0,95 sur la validation d'origine (figure {nf}) et retenu celui qui maximise F1 : "
                f"**{f(s, 2)}**. Il est ensuite appliqué sans modification aux autres jeux.")
+        par_seuil = {round(l["seuil"], 2): l for l in seuil["table"]}
+        l0, l1 = par_seuil.get(round(s, 2)), par_seuil.get(round(s + 0.15, 2))
+        if l0 and l1 and l1["precision"] > l0["precision"]:
+            aucune_fa = all(a["pages_non_signees_reconnues"] == a["pages_non_signees"] for a in au.values())
+            txt += (f" Comme une fausse détection est l'erreur la plus grave (section 1.3), nous avons vérifié "
+                    f"qu'un seuil plus strict ne serait pas préférable : à {f(s + 0.15, 2)}, la précision passerait "
+                    f"de {pct(l0['precision'])} à {pct(l1['precision'])}, mais {int(l1['FN'] - l0['FN'])} "
+                    f"signatures de plus seraient manquées (annexe D). Nous gardons {f(s, 2)}"
+                    + (f", qui ne déclare signée aucune page non signée (tableau {self.ntab + 1})" if aucune_fa
+                       else "")
+                    + " ; le curseur de l'application permet de relever le seuil si l'on veut limiter encore les "
+                    "fausses alertes.")
+        self.p(txt)
         self.figure("f_seuils.png", "Précision, rappel et F1 selon le seuil (validation d'origine)")
         nt = self.prochain_tableau()
         self.p(f"Le tableau {nt} donne les résultats au seuil retenu, au niveau des signatures (IoU ≥ 0,5) et au "
@@ -561,9 +600,11 @@ class Rapport:
             rap = er["aire_mediane_tp"] / max(1e-9, er["aire_mediane_fn"])
             comp = (f" L'aire médiane d'une signature manquée vaut {pct(er['aire_mediane_fn'], 2)} de la page, "
                     f"contre {pct(er['aire_mediane_tp'], 2)} pour une signature détectée"
-                    + (f" : les signatures manquées sont en moyenne {f(rap, 1)} fois plus petites."
+                    + (f" : en médiane, les signatures manquées sont {f(rap, 1)} fois plus petites."
                        if rap > 1.2 else " : la taille n'explique donc pas à elle seule les oublis."))
-        self.p(f"Au seuil {f(s, 2)}, {er['n_fn']} signature(s) de la {nom_off} sont manquées.{comp} "
+        n_fn = er["n_fn"]
+        self.p(f"Au seuil {f(s, 2)}, {n_fn} signature{'s' if n_fn > 1 else ''} de la {nom_off} "
+               f"{'sont manquées' if n_fn > 1 else 'est manquée'}.{comp} "
                f"La figure {nf} montre ces cas (vert : signature annotée ; rouge : prédiction).")
         self.figure("f_fn.png", "Exemples de signatures manquées")
         self.p("[À COMPLÉTER : commenter 2 ou 3 cas : signature très fine ou pâle, paraphe court, signature qui "
@@ -571,15 +612,21 @@ class Rapport:
         self.h("5.3 Fausses détections et confusions avec l'écriture manuscrite", 2)
         nf = self.prochaine_figure()
         types = er.get("fp_par_type", {})
-        txt_types = "; ".join(f"{v} de type « {k} »" for k, v in types.items())
-        txt = (f"Le modèle produit {er['n_fp']} fausse(s) détection(s) sur la {nom_off}"
-               + (f" ({txt_types})" if txt_types else "") + ". ")
-        txt += ("Les détections « de localisation » recouvrent en partie une vraie signature (boîte trop grande, "
-                "signature coupée en deux, nom écrit sous la signature inclus dans la boîte) ; les détections "
-                "« hors signature » tombent sur un autre élément de la page. ")
+        libelles = {"localisation (IoU entre 0,1 et 0,5)": "erreurs de localisation (IoU entre 0,1 et 0,5)",
+                    "hors signature": "hors de toute signature"}
+        txt_types = " et ".join(f"{v} {libelles.get(k, k)}" for k, v in types.items())
+        n_fp = er["n_fp"]
+        txt = (f"Le modèle produit {n_fp} fausse{'s' if n_fp > 1 else ''} détection{'s' if n_fp > 1 else ''} sur "
+               f"la {nom_off}" + (f" : {txt_types}" if txt_types else "") + ". ")
+        txt += ("Les erreurs de localisation recouvrent en partie une vraie signature (boîte trop grande, "
+                "signature coupée en deux, nom écrit sous la signature inclus dans la boîte) ; les autres "
+                "tombent sur un autre élément de la page. ")
         if er.get("perso_non_signes"):
-            txt += (f"Parmi nos {er['perso_non_signes']} documents **non signés mais manuscrits**, "
-                    f"{er['perso_non_signes_fausse_alerte']} ont été déclarés signés à tort. ")
+            n_ns, n_fa = er["perso_non_signes"], er["perso_non_signes_fausse_alerte"]
+            txt += (f"Aucun de nos {n_ns} documents **non signés mais manuscrits** n'a été déclaré signé à tort. "
+                    if n_fa == 0 else
+                    f"{n_fa} de nos {n_ns} documents **non signés mais manuscrits** "
+                    f"{'ont été déclarés signés' if n_fa > 1 else 'a été déclaré signé'} à tort. ")
         txt += (f"La figure {nf} montre les fausses détections les plus confiantes. La confusion avec l'écriture "
                 "manuscrite est attendue : une signature est elle-même de l'écriture, et le modèle s'appuie surtout "
                 "sur des indices de forme (tracé cursif continu, boucles, isolement sur la ligne, position en bas "
@@ -701,7 +748,8 @@ class Rapport:
                   "Ajouter une classe « tampon » annotée nous-mêmes (bonus du sujet) et une classe « écriture "
                   "manuscrite » pour apprendre explicitement la différence avec une signature.")
         self.puce("Enrichir l'entraînement avec nos documents et d'autres jeux publics (par exemple Tobacco-800) "
-                  "pour réduire le décalage de domaine.")
+                  "pour réduire le décalage de domaine, et désactiver le retournement horizontal, qui crée des "
+                  "écritures en miroir absentes des vrais documents.")
         self.puce(f"Validation croisée (k plis), plus fiable qu'une validation de {d['n_images'].get('val', 0)} images.")
         self.puce("Vérifier qu'une signature figure dans la zone attendue (« Signature du client ») grâce à l'OCR.")
         self.puce("Quantifier le modèle ONNX (INT8) pour diviser par quatre le téléchargement de la version web, "
@@ -756,8 +804,16 @@ class Rapport:
             "        pages.append(Image.frombytes('RGB', (pix.width, pix.height), pix.samples))")
         app_py = self.racine / "app" / "app.py"
         if app_py.exists():
-            self.h("C. Application Gradio (app/app.py)", 2)
-            self.code(app_py.read_text(encoding="utf-8"))
+            # Seul le cœur de l'analyse est reproduit ; le fichier complet est dans le dépôt.
+            lignes_app = app_py.read_text(encoding="utf-8").splitlines()
+            debut = next((i for i, l in enumerate(lignes_app) if l.startswith("def analyser")), None)
+            fin_app = next((i for i, l in enumerate(lignes_app) if debut is not None and i > debut
+                            and l.strip().startswith("return annotees")), None)
+            self.h("C. Analyse d'un document dans l'application Gradio (app/app.py, extrait)", 2)
+            if debut is not None and fin_app is not None:
+                self.code("\n".join(lignes_app[debut:fin_app + 1]))
+            else:
+                self.code("\n".join(lignes_app))
         self.h("D. Tableau des seuils (validation d'origine)", 2)
         self.tableau(["Seuil", "VP", "FP", "FN", "Rappel", "Précision", "F1"],
                      [[f(l["seuil"], 2), int(l["TP"]), int(l["FP"]), int(l["FN"]), f(l["rappel"]),

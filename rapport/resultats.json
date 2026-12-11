@@ -2,7 +2,9 @@
  "config": {
   "nom1": "KANAZOE Moubarak",
   "nom2": "IMA Igor Adam",
+  "lieu": "Ouagadougou – Burkina Faso",
   "formation": "Master 2 – Intelligence artificielle",
+  "module": "Module : Reconnaissance de formes – Détection d'objets avec YOLO",
   "enseignants": "A. Somda, A. Séré, A. Belem",
   "github_url": "https://github.com/kanazoe226/projet-y6-signatures",
   "app_url": "https://huggingface.co/spaces/kanazoe226/detection-signatures",
@@ -13,7 +15,7 @@
   "outil_annotation": "annotation automatique (script), vérifiée visuellement",
   "documents_synthetiques": true,
   "temps_reponse_hf": "4,6 s pour le PDF d'exemple de 4 pages (modèle chargé en 6,7 s à l'ouverture de la page)",
-  "date_rapport": "09/12/2026",
+  "date_rapport": "Année académique 2026-2027 – Décembre 2026",
   "seed": 42,
   "epoques": [
    25,
